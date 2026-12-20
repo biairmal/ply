@@ -1,0 +1,21 @@
+name: core
+description: How every project works with AI agents, plus the security checks they all share.
+instructions: agents.md
+files:
+  - from: files/Taskfile.yml
+    to: .ply/tasks/core.yml
+  - from: files/lefthook.yml
+    to: .ply/lefthook/core.yml
+  - from: files/gitleaks.toml
+    to: .gitleaks.toml
+  - from: files/gitignore
+    to: .ply/.gitignore
+verify: [secrets, sast]
+locked: [secrets, sast]
+coverage_min: 80
+tools:
+  task: 3.55.0
+  lefthook: 2.3.3
+  gitleaks: 8.30.1
+  semgrep: 1.190.0
+  uv: 0.14.0 # mise installs semgrep, a Python tool, through uv

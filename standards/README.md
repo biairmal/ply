@@ -1,0 +1,36 @@
+# Standards
+
+The standards that ply composes into projects. They are embedded in the ply binary, so a ply release is also a standards
+version.
+
+## Layers
+
+| Folder | Applies to |
+|---|---|
+| `core/` | every project |
+| `stacks/<name>/` | projects that use that stack |
+
+ply merges core first, then stacks, then the project's own settings. The last one wins, except for locked checks.
+
+Each layer has:
+
+- `manifest.yaml`: the files ply writes, the tasks that `task verify` runs, the tools to pin, and the minimum coverage.
+  `Layer` in [internal/standards](../internal/standards/standards.go) documents every key.
+- `agents.md`: the layer's section of `AGENTS.md`. It holds judgement calls only. A rule that a tool enforces is one row
+  in its table.
+- `skills/<name>/SKILL.md`: [Agent Skills](https://agentskills.io). ply finds them by folder.
+- `files/`: what the manifest's `files` refer to. A name ending in `.tmpl` is a Go template.
+
+A layer's Taskfile is complete on its own. A project includes it under the layer's name, so the tasks are `core:sast`,
+`go:lint` and so on, and two stacks can both have a `lint`. The Go stack needs `COVERAGE_MIN` set by the project's
+Taskfile.
+
+## Semgrep
+
+mise installs Semgrep through uv, with the same pinned version on Windows, macOS, Linux and CI. It downloads the
+`p/default` rules on each run, so `task core:sast` needs a network connection. Only findings with severity `ERROR` fail.
+
+## Credits
+
+The router with playbooks, the fix ladder, the prose pruning and the end-to-end proof skill adapt ideas from
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT). The text here is our own.

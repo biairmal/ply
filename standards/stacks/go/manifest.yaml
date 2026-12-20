@@ -1,0 +1,16 @@
+name: go
+description: Go services, libraries and command-line tools.
+instructions: agents.md
+files:
+  - from: files/Taskfile.yml
+    to: .ply/tasks/go.yml
+  - from: files/lefthook.yml
+    to: .ply/lefthook/go.yml
+  - from: files/golangci.yml
+    to: .golangci.yml
+  - from: files/ci.yml.tmpl
+    to: .github/workflows/ci.yml
+verify: [lint, test, coverage, vuln]
+tools:
+  go: 1.27.5
+  golangci-lint: 2.16.0
