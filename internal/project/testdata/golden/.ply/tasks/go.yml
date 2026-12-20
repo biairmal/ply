@@ -5,3 +5,5 @@ tasks:
     cmds: [lint]
   test:
     cmds: [test]
+  vuln:
+    cmds: [vuln]

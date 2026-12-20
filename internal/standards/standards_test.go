@@ -74,6 +74,7 @@ func TestLoadRejectsBrokenLayer(t *testing.T) {
 		{"missing file", map[string]string{"demo/files/lint.yml": ""}, "files/lint.yml"},
 		{"target outside the project", manifest("to: .lint.yml", "to: ../lint.yml"), "../lint.yml"},
 		{"locked gate that is not verified", manifest("locked: [lint]", "locked: [secrets]"), "secrets"},
+		{"fast task that is not verified", manifest("locked: [lint]", "locked: [lint]\nverify_fast: [unit]"), "unit"},
 		{"file nothing refers to", map[string]string{"demo/files/stray.yml": "a: b\n"}, "files/stray.yml"},
 		{"folder without a SKILL.md", map[string]string{skill: ""}, "skills/tidy"},
 		{"skill without frontmatter", map[string]string{skill: "Steps.\n"}, "frontmatter"},

@@ -11,6 +11,7 @@ files:
   - from: files/ci.yml.tmpl
     to: .github/workflows/ci.yml
 verify: [lint, test, coverage, vuln]
+verify_fast: [lint, test]
 tools:
   go: 1.27.5
   golangci-lint: 2.16.0

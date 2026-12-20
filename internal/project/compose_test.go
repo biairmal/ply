@@ -140,3 +140,26 @@ func TestComposeEmbeddedStandards(t *testing.T) {
 		}
 	}
 }
+
+func TestComposeSplitsFastAndFullChecks(t *testing.T) {
+	var taskfile struct {
+		Tasks map[string]struct {
+			Cmds []struct{ Task string }
+		}
+	}
+	if err := yaml.Unmarshal(compose(t, embedded.FS, both(), "dev")["Taskfile.yml"], &taskfile); err != nil {
+		t.Fatal(err)
+	}
+	for name, want := range map[string][]string{
+		"verify":      {"core:secrets", "core:sast", "go:lint", "go:test", "go:coverage", "go:vuln"},
+		"verify:fast": {"go:lint", "go:test"},
+	} {
+		var got []string
+		for _, cmd := range taskfile.Tasks[name].Cmds {
+			got = append(got, cmd.Task)
+		}
+		if !slices.Equal(got, want) {
+			t.Errorf("%s runs %v, want %v", name, got, want)
+		}
+	}
+}

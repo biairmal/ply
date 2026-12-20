@@ -11,7 +11,7 @@
    criterion belongs to a slice. Put the riskiest slice first.
 5. **STOP: a person approves the slices.**
 6. **Build each slice test-first.** Write one failing test for the next behaviour, see it fail for the expected reason,
-   write the least code that passes, then tidy up. Run `task verify` at the end of each slice.
+   write the least code that passes, then tidy up. Run `task verify:fast` at the end of each slice.
 7. **Verify.** `task verify` passes on the whole change.
 8. **Prove it end to end.** If the project has `task verify:e2e`, run it and keep the evidence.
 9. **Review your own diff** from a fresh context, such as a subagent, where you can. Check it against each acceptance

@@ -191,12 +191,15 @@ func agentsFile(fsys fs.FS, layers []standards.Layer) ([]byte, error) {
 }
 
 func taskfile(layers []standards.Layer) []byte {
-	var includes, verify strings.Builder
+	var includes, verify, fast strings.Builder
 	coverage := 0
 	for _, layer := range layers {
 		fmt.Fprintf(&includes, "  %s: .ply/tasks/%s.yml\n", layer.Name, layer.Name)
 		for _, task := range layer.Verify {
 			fmt.Fprintf(&verify, "      - task: %s:%s\n", layer.Name, task)
+		}
+		for _, task := range layer.VerifyFast {
+			fmt.Fprintf(&fast, "      - task: %s:%s\n", layer.Name, task)
 		}
 		if layer.CoverageMin != 0 {
 			coverage = layer.CoverageMin
@@ -218,7 +221,11 @@ tasks:
   verify:
     desc: Run every automated check
     cmds:
-%s`, coverage, &includes, &verify)
+%s
+  verify:fast:
+    desc: Run only the quick checks, for feedback during work
+    cmds:
+%s`, coverage, &includes, &verify, &fast)
 }
 
 func lefthookFile(layers []standards.Layer, files map[string][]byte) []byte {

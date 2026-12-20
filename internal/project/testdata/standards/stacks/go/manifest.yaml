@@ -6,7 +6,8 @@ files:
     to: .ply/tasks/go.yml
   - from: files/ci.yml.tmpl
     to: .github/workflows/ci.yml
-verify: [lint, test]
+verify: [lint, test, vuln]
+verify_fast: [lint, test]
 tools:
   go: 1.2.3
   shared: 2.0.0

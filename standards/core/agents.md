@@ -5,6 +5,9 @@ Start every task with the `work` skill (`/work` in Claude Code, `$work` in Codex
 **Done** means `task verify` passes on the final change. Quote its output. Name any check that failed or did not run.
 If `task` is not found, run `mise x -- task verify`.
 
+`task verify:fast` runs only the quick checks, such as lint and tests. Use it while you work. The full `task verify` must
+pass before you open a pull request, even when a stop check has already passed.
+
 **Human checkpoints.** Stop and wait for a person at exactly three points: the spec, the slices, and the review before
 merge. Between them, keep going: take the simplest choice that fits the spec and list it under "Judgement calls" in the
 pull request.

@@ -25,6 +25,8 @@ type Layer struct {
 	Files        []File `yaml:"files"`
 	// Verify lists the layer's tasks that `task verify` runs, in order.
 	Verify []string `yaml:"verify"`
+	// VerifyFast lists the Verify tasks that `task verify:fast` runs, for quick feedback during work.
+	VerifyFast []string `yaml:"verify_fast"`
 	// Locked lists the Verify tasks that no later layer or project can turn off.
 	Locked []string `yaml:"locked"`
 	// CoverageMin is the lowest allowed test coverage, in percent. Zero leaves it to earlier layers.
@@ -125,9 +127,9 @@ func (l Layer) checkManifest() error {
 			return fmt.Errorf("target %q is not a path inside the project", file.To)
 		}
 	}
-	for _, task := range l.Locked {
+	for _, task := range slices.Concat(l.Locked, l.VerifyFast) {
 		if !slices.Contains(l.Verify, task) {
-			return fmt.Errorf("locked task %q is not in verify", task)
+			return fmt.Errorf("task %q is locked or fast, but not in verify", task)
 		}
 	}
 	return nil

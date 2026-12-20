@@ -20,3 +20,10 @@ tasks:
       - task: core:secrets
       - task: go:lint
       - task: go:test
+      - task: go:vuln
+
+  verify:fast:
+    desc: Run only the quick checks, for feedback during work
+    cmds:
+      - task: go:lint
+      - task: go:test
