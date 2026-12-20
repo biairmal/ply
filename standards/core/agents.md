@@ -3,6 +3,7 @@
 Start every task with the `work` skill (`/work` in Claude Code, `$work` in Codex). It picks the playbook to follow.
 
 **Done** means `task verify` passes on the final change. Quote its output. Name any check that failed or did not run.
+If `task` is not found, run `mise x -- task verify`.
 
 **Human checkpoints.** Stop and wait for a person at exactly three points: the spec, the slices, and the review before
 merge. Between them, keep going: take the simplest choice that fits the spec and list it under "Judgement calls" in the

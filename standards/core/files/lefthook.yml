@@ -1,4 +1,5 @@
 pre-commit:
   commands:
     secrets:
-      run: gitleaks git --pre-commit --staged --no-banner --redact
+      # mise x finds the pinned tools in shells where mise is not activated.
+      run: mise x -- gitleaks git --pre-commit --staged --no-banner --redact

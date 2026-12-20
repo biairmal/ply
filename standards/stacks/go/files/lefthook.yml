@@ -3,4 +3,4 @@ pre-commit:
     go-lint:
       glob: "*.go"
       # Lints whole packages (needed for type checking) but reports only uncommitted changes.
-      run: golangci-lint run --new-from-rev=HEAD
+      run: mise x -- golangci-lint run --new-from-rev=HEAD
