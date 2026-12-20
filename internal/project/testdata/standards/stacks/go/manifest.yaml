@@ -1,0 +1,13 @@
+name: go
+description: Go fixture
+instructions: agents.md
+files:
+  - from: files/Taskfile.yml
+    to: .ply/tasks/go.yml
+  - from: files/ci.yml.tmpl
+    to: .github/workflows/ci.yml
+verify: [lint, test, vuln]
+verify_fast: [lint, test]
+tools:
+  go: 1.2.3
+  shared: 2.0.0

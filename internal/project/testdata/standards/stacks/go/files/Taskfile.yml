@@ -1,0 +1,8 @@
+version: "3"
+tasks:
+  lint:
+    cmds: [lint]
+  test:
+    cmds: [test]
+  vuln:
+    cmds: [vuln]

@@ -3,6 +3,10 @@
 Start every task with the `work` skill (`/work` in Claude Code, `$work` in Codex). It picks the playbook to follow.
 
 **Done** means `task verify` passes on the final change. Quote its output. Name any check that failed or did not run.
+If `task` is not found, run `mise x -- task verify`.
+
+`task verify:fast` runs only the quick checks, such as lint and tests. Use it while you work. The full `task verify` must
+pass before you open a pull request.
 
 **Human checkpoints.** Stop and wait for a person at exactly three points: the spec, the slices, and the review before
 merge. Between them, keep going: take the simplest choice that fits the spec and list it under "Judgement calls" in the
@@ -17,11 +21,11 @@ pull request.
 
 ### Rules and their checks
 
-Files that ply generates, this section included, are replaced on the next render. A project's own instructions and
-rules go in `.ply/local/agents.md`, with a table like this one.
+ply replaces the files it generates, including this one down to "Project notes". The project's own instructions and rules
+go under "Project notes", with a table like this one.
 
 | Rule | Enforced by |
 |---|---|
-| No secrets in git | gitleaks: pre-commit and `task core:secrets` |
+| No secrets in git | gitleaks: pre-commit, and `task core:secrets` before and after commit |
 | No known insecure patterns | Semgrep: `task core:sast` |
 | Test coverage stays above the project's minimum | the stack's `coverage` task |

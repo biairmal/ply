@@ -10,6 +10,8 @@ files:
     to: .gitleaks.toml
   - from: files/gitignore
     to: .ply/.gitignore
+  - from: files/gitattributes
+    to: .gitattributes
 verify: [secrets, sast]
 locked: [secrets, sast]
 coverage_min: 80

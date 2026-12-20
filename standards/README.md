@@ -14,7 +14,7 @@ ply merges core first, then stacks, then the project's own settings. The last on
 
 Each layer has:
 
-- `manifest.yaml`: the files ply writes, the tasks that `task verify` runs, the tools to pin, and the minimum coverage.
+- `manifest.yaml`: the files ply writes, the tasks that `task verify` and the quicker `task verify:fast` run, the tools to pin, and the minimum coverage.
   `Layer` in [internal/standards](../internal/standards/standards.go) documents every key.
 - `agents.md`: the layer's section of `AGENTS.md`. It holds judgement calls only. A rule that a tool enforces is one row
   in its table.
