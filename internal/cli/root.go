@@ -17,6 +17,6 @@ func NewRootCmd(info BuildInfo) *cobra.Command {
 		Short:        "Compose AI-coding standards into your projects",
 		SilenceUsage: true,
 	}
-	root.AddCommand(newVersionCmd(info), newInitCmd(info), newRenderCmd(info), newSyncCmd(info))
+	root.AddCommand(newVersionCmd(info), newInitCmd(info), newRenderCmd(info), newSyncCmd(info), newAuditCmd(info))
 	return root
 }

@@ -47,6 +47,11 @@ only.
 `.ply/local/` holds what you add: `Taskfile.yml`, `skills/` and `semgrep/`. `ply render` refuses to overwrite a generated
 file that you edited by hand, unless you pass `--force`.
 
+### Check a project
+
+`ply audit` lists hand edits, missing files, overrides with their reasons, newer standards, and rules that no tool
+enforces. It exits 1 on errors and 0 on warnings. `--json` prints the report for other tools.
+
 ## Development
 
 `mise install` installs the pinned tools, and `lefthook install` sets up the git hooks. See [CONTRIBUTING.md](CONTRIBUTING.md) for the git conventions.
