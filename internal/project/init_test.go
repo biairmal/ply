@@ -31,7 +31,7 @@ func TestInitWritesTheProject(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, name := range written {
-		read(t, dir, strings.TrimPrefix(name, "added "))
+		read(t, dir, name.Name)
 	}
 	if got := read(t, dir, ".ply.yml"); !strings.Contains(got, "stacks: [go]\nproviders: [claude, codex]\n") {
 		t.Errorf(".ply.yml =\n%s", got)

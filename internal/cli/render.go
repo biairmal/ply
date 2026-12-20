@@ -24,7 +24,8 @@ func newRenderCmd(info BuildInfo) *cobra.Command {
 				return err
 			}
 			if len(changes) == 0 {
-				changes = []string{"Nothing to change."}
+				_, err := fmt.Fprintln(cmd.OutOrStdout(), "Nothing to change.")
+				return err
 			}
 			for _, change := range changes {
 				if _, err := fmt.Fprintln(cmd.OutOrStdout(), change); err != nil {
