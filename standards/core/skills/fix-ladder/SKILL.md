@@ -13,11 +13,11 @@ description: Make a repeated mistake impossible or caught by a check. Use when t
    3. **Lint:** a rule finds it, and its message names the fix. Use the stack's linter, or a Semgrep rule with severity
       `ERROR` in `.ply/local/semgrep/`.
    4. **Test:** a test fails when it happens.
-   5. **Written rule:** a line in `.ply/local/agents.md`, for judgement that no tool can make.
+   5. **Written rule:** a line under "Project notes" in `AGENTS.md`, for judgement that no tool can make.
 
    For each rung you skip, say why in one line.
 3. **Prove it.** Run the new check against the code from a past case and see it fail, then against today's code and see
    it pass. Keep both outputs for the pull request.
-4. **Update the table.** Add the rule and its check to "Rule | Enforced by" in `.ply/local/agents.md`, and delete any
-   prose that the check replaces.
+4. **Update the table.** Under "Project notes" in `AGENTS.md`, add the rule and its check to a
+   "Rule | Enforced by" table, and delete any prose that the check replaces.
 5. **Offer it upstream.** If every project would want this check, propose it for `standards/` in the ply repository.

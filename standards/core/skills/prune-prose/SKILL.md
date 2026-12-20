@@ -5,8 +5,8 @@ description: Shorten agent instructions by deleting lines that tools already enf
 
 # Prune prose
 
-Work on the project's own file, `.ply/local/agents.md`. Edit generated sections and skills at their source, `standards/`
-in the ply repository.
+Work on "Project notes" in `AGENTS.md`, which is the project's own part. Edit generated sections and skills at their
+source, `standards/` in the ply repository.
 
 1. **Give every line one verdict:**
    - **Delete** if a tool enforces it. Prove it: break the rule and see the check fail.

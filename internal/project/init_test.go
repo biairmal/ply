@@ -1,0 +1,94 @@
+package project
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func read(t *testing.T, dir, name string) string {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join(dir, name)) //nolint:gosec // reads from the test's own folder
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(data)
+}
+
+func write(t *testing.T, dir, name, content string) {
+	t.Helper()
+	if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestInitWritesTheProject(t *testing.T) {
+	dir := t.TempDir()
+	write(t, dir, "go.mod", "module x\n")
+	written, err := Init(dir, fixture(), both(), "dev", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range written {
+		read(t, dir, name)
+	}
+	if got := read(t, dir, ".ply.yml"); !strings.Contains(got, "stacks: [go]\nproviders: [claude, codex]\n") {
+		t.Errorf(".ply.yml =\n%s", got)
+	}
+	if !strings.Contains(read(t, dir, "Taskfile.yml"), "go:lint") {
+		t.Error("Taskfile.yml does not run the stack's checks")
+	}
+	if read(t, dir, "go.mod") != "module x\n" {
+		t.Error("go.mod changed")
+	}
+}
+
+func TestInitRefusesToReplaceFiles(t *testing.T) {
+	dir := t.TempDir()
+	write(t, dir, "AGENTS.md", "mine\n")
+	write(t, dir, "Taskfile.yml", "mine\n")
+
+	_, err := Init(dir, fixture(), both(), "dev", false)
+	if err == nil || !strings.Contains(err.Error(), "AGENTS.md") || !strings.Contains(err.Error(), "Taskfile.yml") {
+		t.Fatalf("error = %v, want one listing both files", err)
+	}
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != 2 || read(t, dir, "AGENTS.md") != "mine\n" {
+		t.Errorf("a refused init changed the folder: %v", entries)
+	}
+}
+
+func TestInitRefusesASecondRun(t *testing.T) {
+	dir := t.TempDir()
+	if _, err := Init(dir, fixture(), both(), "dev", false); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Init(dir, fixture(), both(), "dev", false); err == nil || !strings.Contains(err.Error(), ".ply.yml") {
+		t.Errorf("error = %v, want one naming .ply.yml", err)
+	}
+}
+
+func TestInitForceReplacesFilesAndKeepsProjectNotes(t *testing.T) {
+	dir := t.TempDir()
+	if _, err := Init(dir, fixture(), both(), "dev", false); err != nil {
+		t.Fatal(err)
+	}
+	const note = "\nDeploys go out on Tuesdays.\n"
+	write(t, dir, "AGENTS.md", strings.Replace(read(t, dir, "AGENTS.md"), "Core rules.", "Edited.", 1)+note)
+	write(t, dir, "Taskfile.yml", "mine\n")
+
+	if _, err := Init(dir, fixture(), both(), "dev", true); err != nil {
+		t.Fatal(err)
+	}
+	agents := read(t, dir, "AGENTS.md")
+	if !strings.HasSuffix(agents, note) || !strings.Contains(agents, "Core rules.") {
+		t.Errorf("AGENTS.md =\n%s", agents)
+	}
+	if !strings.Contains(read(t, dir, "Taskfile.yml"), "go:lint") {
+		t.Error("--force did not replace Taskfile.yml")
+	}
+}

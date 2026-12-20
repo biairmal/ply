@@ -86,7 +86,7 @@ func TestEmbeddedFilesParse(t *testing.T) {
 					continue
 				}
 				var out strings.Builder
-				if err := tmpl.Execute(&out, map[string]string{"PlyVersion": "v1.2.3"}); err != nil {
+				if err := tmpl.Execute(&out, map[string]string{"PlyRef": "v1.2.3"}); err != nil {
 					t.Error(err)
 					continue
 				}

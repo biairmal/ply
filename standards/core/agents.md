@@ -17,8 +17,8 @@ pull request.
 
 ### Rules and their checks
 
-Files that ply generates, this section included, are replaced on the next render. A project's own instructions and
-rules go in `.ply/local/agents.md`, with a table like this one.
+ply replaces the files it generates, including this one down to "Project notes". The project's own instructions and rules
+go under "Project notes", with a table like this one.
 
 | Rule | Enforced by |
 |---|---|

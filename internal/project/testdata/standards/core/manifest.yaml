@@ -1,0 +1,14 @@
+name: core
+description: Core fixture
+instructions: agents.md
+files:
+  - from: files/Taskfile.yml
+    to: .ply/tasks/core.yml
+  - from: files/lefthook.yml
+    to: .ply/lefthook/core.yml
+verify: [secrets]
+locked: [secrets]
+coverage_min: 80
+tools:
+  task: 1.0.0
+  shared: 1.0.0

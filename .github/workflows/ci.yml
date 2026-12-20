@@ -21,3 +21,26 @@ jobs:
           version: v2.16.0
       - run: go test -race ./...
       - run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
+  # The standards only run inside a project, so set one up and run its checks.
+  generated-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: |
+          go build -o "$RUNNER_TEMP/ply" ./cmd/ply
+          cp -r internal/project/testdata/hello "$RUNNER_TEMP/hello"
+          cd "$RUNNER_TEMP/hello"
+          mv go.mod.txt go.mod
+          "$RUNNER_TEMP/ply" init --stack go
+          git init --quiet
+          git add .
+          git -c user.name=ci -c user.email=ci@example.com commit --quiet -m "feat: start"
+      - uses: jdx/mise-action@v5
+        with:
+          working_directory: ${{ runner.temp }}/hello
+      - run: mise x -- task verify
+        working-directory: ${{ runner.temp }}/hello
