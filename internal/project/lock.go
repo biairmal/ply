@@ -44,7 +44,12 @@ func layerHash(fsys fs.FS, dir string) (string, error) {
 	return contentHash(all.Bytes()), err
 }
 
-// contentHash ignores Windows line endings, which git can add on checkout.
+// contentHash is the same for a file with Windows line endings.
 func contentHash(content []byte) string {
-	return fmt.Sprintf("sha256:%x", sha256.Sum256(bytes.ReplaceAll(content, []byte("\r\n"), []byte("\n"))))
+	return fmt.Sprintf("sha256:%x", sha256.Sum256(withLF(content)))
+}
+
+// withLF undoes the Windows line endings that git can add on checkout.
+func withLF(content []byte) []byte {
+	return bytes.ReplaceAll(content, []byte("\r\n"), []byte("\n"))
 }

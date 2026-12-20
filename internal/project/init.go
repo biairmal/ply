@@ -40,11 +40,15 @@ func Init(dir string, fsys fs.FS, cfg Config, version string, force bool) ([]str
 		if err != nil {
 			return nil, err
 		}
+		existing = withLF(existing)
 		if !bytes.Equal(existing, files[name]) {
 			conflicts = append(conflicts, name)
 		}
 		if name == "AGENTS.md" {
-			_, notes, _ := bytes.Cut(existing, []byte(notesMarker))
+			_, notes, marked := bytes.Cut(existing, []byte(notesMarker))
+			if !marked { // not written by ply, so all of it is the project's
+				notes = existing
+			}
 			files[name] = append(files[name], notes...)
 		}
 	}

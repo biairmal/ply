@@ -12,7 +12,7 @@ files:
   ".claude/skills/work/SKILL.md": sha256:ffad071207cfbaf0ed3b0ae44905aec02d5761946a997d5fc8b632ec96809ced
   ".claude/skills/work/playbooks/bugfix.md": sha256:292ee782fcaa3dfb8bc5a4ab258a4cf06596809eb6911603e64018ca344e268d
   ".github/workflows/ci.yml": sha256:e45bfce7a71c8a38fca7bdf9579ea1f3129a8a512967c2dea6985e2f81d03ae2
-  ".ply/hooks/verify-on-stop.sh": sha256:ea3984f762e1563f394db805c3ecad6eaa40777308245ff54e41a29b4cef7926
+  ".ply/hooks/verify-on-stop.sh": sha256:d8dd5c4edbc55007b6d986d16869399c58cf972a0ff8a13654e29bcaa0b09260
   ".ply/lefthook/core.yml": sha256:5595cda7aa75d0e4b95d88cba3b665e7b86b2bb122d66d69c5de02d606406913
   ".ply/tasks/core.yml": sha256:a451ce400c4925dc2cfb8fe1a4bfeb6a92ffb14d2a6e6416ced36dba9ec53e26
   ".ply/tasks/go.yml": sha256:e7869965567602464cf2eee98e2ec4b616f90eea4313002b7f6fe0d4033afe24

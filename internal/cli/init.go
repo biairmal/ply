@@ -40,7 +40,7 @@ Next, in the project folder:
 	cmd.Flags().StringSliceVar(&cfg.Stacks, "stack", nil, "stacks the project uses, such as go")
 	cmd.Flags().StringSliceVar(&cfg.Providers, "providers", []string{"claude", "codex"}, "AI tools to set up")
 	cmd.Flags().StringVar(&dir, "dir", ".", "project folder")
-	cmd.Flags().BoolVar(&force, "force", false, "replace existing files, except your notes in AGENTS.md")
+	cmd.Flags().BoolVar(&force, "force", false, "replace existing files, but keep your own text in AGENTS.md")
 	if err := cmd.MarkFlagRequired("stack"); err != nil {
 		panic(err) // only when the flag above is renamed
 	}

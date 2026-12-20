@@ -92,3 +92,29 @@ func TestInitForceReplacesFilesAndKeepsProjectNotes(t *testing.T) {
 		t.Error("--force did not replace Taskfile.yml")
 	}
 }
+
+func TestInitForceKeepsHandWrittenAgentsFile(t *testing.T) {
+	dir := t.TempDir()
+	write(t, dir, "AGENTS.md", "# Mine\n\nUse tabs.\n")
+	if _, err := Init(dir, fixture(), both(), "dev", true); err != nil {
+		t.Fatal(err)
+	}
+	if agents := read(t, dir, "AGENTS.md"); !strings.HasSuffix(agents, notesMarker+"# Mine\n\nUse tabs.\n") {
+		t.Errorf("AGENTS.md =\n%s", agents)
+	}
+}
+
+func TestInitForceFindsNotesInWindowsLineEndings(t *testing.T) {
+	dir := t.TempDir()
+	if _, err := Init(dir, fixture(), both(), "dev", false); err != nil {
+		t.Fatal(err)
+	}
+	write(t, dir, "AGENTS.md", strings.ReplaceAll(read(t, dir, "AGENTS.md")+"Note.\n", "\n", "\r\n"))
+	if _, err := Init(dir, fixture(), both(), "dev", true); err != nil {
+		t.Fatal(err)
+	}
+	agents := read(t, dir, "AGENTS.md")
+	if strings.Count(agents, "Core rules.") != 1 || !strings.HasSuffix(agents, notesMarker+"Note.\n") {
+		t.Errorf("AGENTS.md =\n%s", agents)
+	}
+}
