@@ -3,8 +3,12 @@ version: "3"
 # SECRETS_BASELINE (a gitleaks report) and SAST_BASELINE (a commit) let an older project fail on new findings only.
 tasks:
   secrets:
-    desc: Scan the git history for secrets
+    desc: Scan the git history and all uncommitted changes for secrets
     cmds:
+      - mkdir -p .ply/tmp
+      # A separate index lists every uncommitted change, new files included, and leaves the real staging area alone.
+      - GIT_INDEX_FILE=.ply/tmp/index git add --all
+      - GIT_INDEX_FILE=.ply/tmp/index gitleaks git --pre-commit --staged --no-banner --redact
       - gitleaks git --no-banner --redact {{if .SECRETS_BASELINE}}--baseline-path {{.SECRETS_BASELINE}}{{end}}
 
   sast:

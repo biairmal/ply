@@ -13,12 +13,12 @@ passed=.ply/tmp/verified
 [ "$state" = "$(cat "$passed" 2>/dev/null)" ] && exit 0
 
 if ! command -v mise >/dev/null; then
-  echo "ply: mise is not on PATH, so task verify:fast did not run." >&2
+  echo "ply: mise is not on PATH, so task verify did not run." >&2
   exit 1 # shown to the person, and Claude stops as usual
 fi
 
-if ! output=$(mise x -- task verify:fast 2>&1); then
-  printf 'task verify:fast failed. The end of its output:\n%s\n' "$(printf '%s\n' "$output" | tail -n 40)" >&2
+if ! output=$(mise x -- task verify 2>&1); then
+  printf 'task verify failed. The end of its output:\n%s\n' "$(printf '%s\n' "$output" | tail -n 40)" >&2
   exit 2
 fi
 mkdir -p .ply/tmp && echo "$state" >"$passed"

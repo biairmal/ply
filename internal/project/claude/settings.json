@@ -1,5 +1,16 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && mise x -- lefthook install >/dev/null"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
