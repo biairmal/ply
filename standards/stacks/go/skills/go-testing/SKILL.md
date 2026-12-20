@@ -19,5 +19,5 @@ description: How to write Go tests in this project. Use when adding or changing 
 ## When coverage is too low
 
 Open the report with `go tool cover -html=.ply/tmp/coverage.out`. Look for behaviour without a test, starting with error
-paths, and test that. Delete code that nothing can reach. If what is left is not worth testing, ask a person to lower the
-minimum and record the reason.
+paths, and test that. Delete code that nothing can reach. If what is left is not worth testing, ask a person whether to
+lower `coverage_min` in `.ply.yml`, with the reason, and then run `ply render`.

@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"go.yaml.in/yaml/v3"
 
@@ -24,7 +25,7 @@ func both() Config { return Config{Stacks: []string{"go"}, Providers: []string{"
 
 func compose(t *testing.T, fsys fs.FS, cfg Config, version string) map[string][]byte {
 	t.Helper()
-	files, err := Compose(fsys, cfg, version)
+	files, err := Compose(fsys, fstest.MapFS{}, cfg, version)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -115,7 +116,7 @@ func TestComposeRejectsUnknownNames(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			_, err := Compose(fixture(), tt.cfg, "dev")
+			_, err := Compose(fixture(), fstest.MapFS{}, tt.cfg, "dev")
 			if err == nil || !strings.Contains(err.Error(), tt.want) {
 				t.Errorf("error = %v, want one containing %q", err, tt.want)
 			}

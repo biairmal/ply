@@ -4,6 +4,7 @@ instructions: agents.md
 files:
   - from: files/Taskfile.yml
     to: .ply/tasks/core.yml
+    locked: true
   - from: files/lefthook.yml
     to: .ply/lefthook/core.yml
 verify: [secrets]

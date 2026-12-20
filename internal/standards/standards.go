@@ -42,8 +42,9 @@ type Layer struct {
 
 // File is a file that ply writes to a project. A From ending in .tmpl is a Go text/template.
 type File struct {
-	From string `yaml:"from"` // relative to the layer
-	To   string `yaml:"to"`   // relative to the project
+	From   string `yaml:"from"`   // relative to the layer
+	To     string `yaml:"to"`     // relative to the project
+	Locked bool   `yaml:"locked"` // carries a locked check, so projects cannot change it
 }
 
 // Skill is one Agent Skill, found at skills/<name>/SKILL.md in a layer.
@@ -109,7 +110,7 @@ func load(fsys fs.FS, dir string) (Layer, error) {
 	if err := layer.checkManifest(); err != nil {
 		return Layer{}, fmt.Errorf("%s: %w", manifestName, err)
 	}
-	if layer.Skills, err = loadSkills(fsys, path.Join(dir, skillsDir)); err != nil {
+	if layer.Skills, err = LoadSkills(fsys, path.Join(dir, skillsDir)); err != nil {
 		return Layer{}, err
 	}
 	return layer, layer.checkFiles(fsys)
@@ -165,7 +166,8 @@ func (l Layer) checkFiles(fsys fs.FS) error {
 // validSkillName is the Agent Skills naming rule, which also limits names to 64 characters.
 var validSkillName = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 
-func loadSkills(fsys fs.FS, dir string) ([]Skill, error) {
+// LoadSkills reads and checks the skills in dir, one per folder. A missing dir has none.
+func LoadSkills(fsys fs.FS, dir string) ([]Skill, error) {
 	entries, err := fs.ReadDir(fsys, dir)
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil, nil

@@ -21,7 +21,8 @@ Each layer has:
 - `skills/<name>/SKILL.md`: [Agent Skills](https://agentskills.io). ply finds them by folder.
 - `skills/work/playbooks/`, in core only: the steps for each kind of task. They are files that the `work` skill opens, so
   every task starts there and only one description loads.
-- `files/`: what the manifest's `files` refer to. A name ending in `.tmpl` is a Go template.
+- `files/`: what the manifest's `files` refer to. A name ending in `.tmpl` is a Go template. Mark a file `locked` when it runs
+  a locked check, so that no project can replace it.
 
 A layer's Taskfile is complete on its own. A project includes it under the layer's name, so the tasks are `core:sast`,
 `go:lint` and so on, and two stacks can both have a `lint`. The Go stack needs `COVERAGE_MIN` set by the project's
