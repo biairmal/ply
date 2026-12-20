@@ -1,0 +1,3 @@
+# To accept a false positive, add its fingerprint to .gitleaksignore.
+[extend]
+useDefault = true

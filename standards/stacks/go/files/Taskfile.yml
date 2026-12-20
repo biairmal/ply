@@ -1,0 +1,31 @@
+version: "3"
+
+tasks:
+  lint:
+    desc: Run golangci-lint
+    cmds:
+      - golangci-lint run
+
+  test:
+    desc: Run tests and record coverage, with the race detector where a C compiler is available
+    run: once
+    vars:
+      # Go turns cgo off by itself when it finds no C compiler, which -race needs.
+      CGO:
+        sh: go env CGO_ENABLED
+    cmds:
+      - mkdir -p .ply/tmp
+      - go test {{if eq .CGO "1"}}-race {{end}}-covermode=atomic -coverprofile=.ply/tmp/coverage.out ./...
+
+  coverage:
+    desc: Fail when total test coverage is below COVERAGE_MIN percent
+    requires:
+      vars: [COVERAGE_MIN]
+    deps: [test]
+    cmds:
+      - go run github.com/vladopajic/go-test-coverage/v2@v2.23.1 --profile=.ply/tmp/coverage.out --threshold-total={{.COVERAGE_MIN}}
+
+  vuln:
+    desc: Check for known vulnerabilities
+    cmds:
+      - go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...

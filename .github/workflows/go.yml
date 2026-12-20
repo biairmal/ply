@@ -1,0 +1,18 @@
+name: Go checks
+
+# Reusable: the projects that ply sets up call this from their own CI.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the secret scan reads the whole history
+      - uses: jdx/mise-action@v5
+      - run: task verify

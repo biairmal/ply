@@ -1,0 +1,16 @@
+version: "3"
+
+# SECRETS_BASELINE (a gitleaks report) and SAST_BASELINE (a commit) let an older project fail on new findings only.
+tasks:
+  secrets:
+    desc: Scan the git history for secrets
+    cmds:
+      - gitleaks git --no-banner --redact {{if .SECRETS_BASELINE}}--baseline-path {{.SECRETS_BASELINE}}{{end}}
+
+  sast:
+    desc: Scan the code for insecure patterns, and for the project's own rules in .ply/local/semgrep
+    vars:
+      LOCAL_RULES:
+        sh: if [ -d .ply/local/semgrep ]; then echo "--config .ply/local/semgrep"; fi
+    cmds:
+      - semgrep scan --error --severity ERROR --metrics off --config p/default {{.LOCAL_RULES}} {{if .SAST_BASELINE}}--baseline-commit {{.SAST_BASELINE}}{{end}}
