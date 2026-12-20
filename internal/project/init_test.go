@@ -16,7 +16,7 @@ func read(t *testing.T, dir, name string) string {
 	return string(data)
 }
 
-func write(t *testing.T, dir, name, content string) {
+func writeFile(t *testing.T, dir, name, content string) {
 	t.Helper()
 	if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o600); err != nil {
 		t.Fatal(err)
@@ -25,13 +25,13 @@ func write(t *testing.T, dir, name, content string) {
 
 func TestInitWritesTheProject(t *testing.T) {
 	dir := t.TempDir()
-	write(t, dir, "go.mod", "module x\n")
+	writeFile(t, dir, "go.mod", "module x\n")
 	written, err := Init(dir, fixture(), both(), "dev", false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, name := range written {
-		read(t, dir, name)
+		read(t, dir, strings.TrimPrefix(name, "added "))
 	}
 	if got := read(t, dir, ".ply.yml"); !strings.Contains(got, "stacks: [go]\nproviders: [claude, codex]\n") {
 		t.Errorf(".ply.yml =\n%s", got)
@@ -46,8 +46,8 @@ func TestInitWritesTheProject(t *testing.T) {
 
 func TestInitRefusesToReplaceFiles(t *testing.T) {
 	dir := t.TempDir()
-	write(t, dir, "AGENTS.md", "mine\n")
-	write(t, dir, "Taskfile.yml", "mine\n")
+	writeFile(t, dir, "AGENTS.md", "mine\n")
+	writeFile(t, dir, "Taskfile.yml", "mine\n")
 
 	_, err := Init(dir, fixture(), both(), "dev", false)
 	if err == nil || !strings.Contains(err.Error(), "AGENTS.md") || !strings.Contains(err.Error(), "Taskfile.yml") {
@@ -78,8 +78,8 @@ func TestInitForceReplacesFilesAndKeepsProjectNotes(t *testing.T) {
 		t.Fatal(err)
 	}
 	const note = "\nDeploys go out on Tuesdays.\n"
-	write(t, dir, "AGENTS.md", strings.Replace(read(t, dir, "AGENTS.md"), "Core rules.", "Edited.", 1)+note)
-	write(t, dir, "Taskfile.yml", "mine\n")
+	writeFile(t, dir, "AGENTS.md", strings.Replace(read(t, dir, "AGENTS.md"), "Core rules.", "Edited.", 1)+note)
+	writeFile(t, dir, "Taskfile.yml", "mine\n")
 
 	if _, err := Init(dir, fixture(), both(), "dev", true); err != nil {
 		t.Fatal(err)
@@ -95,7 +95,7 @@ func TestInitForceReplacesFilesAndKeepsProjectNotes(t *testing.T) {
 
 func TestInitForceKeepsHandWrittenAgentsFile(t *testing.T) {
 	dir := t.TempDir()
-	write(t, dir, "AGENTS.md", "# Mine\n\nUse tabs.\n")
+	writeFile(t, dir, "AGENTS.md", "# Mine\n\nUse tabs.\n")
 	if _, err := Init(dir, fixture(), both(), "dev", true); err != nil {
 		t.Fatal(err)
 	}
@@ -109,11 +109,11 @@ func TestInitForceFindsNotesInWindowsLineEndings(t *testing.T) {
 	if _, err := Init(dir, fixture(), both(), "dev", false); err != nil {
 		t.Fatal(err)
 	}
-	write(t, dir, "AGENTS.md", strings.ReplaceAll(read(t, dir, "AGENTS.md")+"Note.\n", "\n", "\r\n"))
+	writeFile(t, dir, "AGENTS.md", strings.ReplaceAll(read(t, dir, "AGENTS.md")+"Note.\n", "\n", "\r\n"))
 	if _, err := Init(dir, fixture(), both(), "dev", true); err != nil {
 		t.Fatal(err)
 	}
-	agents := read(t, dir, "AGENTS.md")
+	agents := strings.ReplaceAll(read(t, dir, "AGENTS.md"), "\r\n", "\n")
 	if strings.Count(agents, "Core rules.") != 1 || !strings.HasSuffix(agents, notesMarker+"Note.\n") {
 		t.Errorf("AGENTS.md =\n%s", agents)
 	}

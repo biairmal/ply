@@ -10,6 +10,7 @@ files:
     to: .golangci.yml
   - from: files/ci.yml.tmpl
     to: .github/workflows/ci.yml
+    locked: true # it runs the locked checks
 verify: [lint, test, coverage, vuln]
 verify_fast: [lint, test]
 tools:

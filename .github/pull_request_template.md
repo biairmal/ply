@@ -10,6 +10,7 @@ Write facts in present tense with exact names. Delete these comments.
 
 <One or two sentences: what changes for someone using ply.>
 
+<!-- Only in a stack: **Stacked on** #<n>: review and merge that first, then retarget this PR to `main`. -->
 **Risk:** low | medium | high, because <one line>
 **Start reviewing at:** `<file>`, because <why that file first>
 

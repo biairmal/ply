@@ -42,3 +42,20 @@ func TestInitNeedsAStack(t *testing.T) {
 		t.Errorf("error = %v, want one naming the stack flag", err)
 	}
 }
+
+func TestRenderReportsWhatChanged(t *testing.T) {
+	dir := t.TempDir()
+	if out, err := run("init", "--stack", "go", "--dir", dir); err != nil {
+		t.Fatalf("ply init: %v\n%s", err, out)
+	}
+	if out, err := run("render", "--dir", dir); err != nil || out != "Nothing to change.\n" {
+		t.Errorf("render after init = %q, %v", out, err)
+	}
+	config := "stacks: [go]\nproviders: [claude, codex]\noverrides:\n  - {set: coverage_min, to: 60, reason: Legacy code.}\n"
+	if err := os.WriteFile(filepath.Join(dir, ".ply.yml"), []byte(config), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if out, err := run("render", "--dir", dir); err != nil || !strings.Contains(out, "changed Taskfile.yml\n") {
+		t.Errorf("render after a change = %q, %v", out, err)
+	}
+}

@@ -4,8 +4,11 @@ instructions: agents.md
 files:
   - from: files/Taskfile.yml
     to: .ply/tasks/go.yml
+  - from: files/golangci.yml
+    to: .golangci.yml
   - from: files/ci.yml.tmpl
     to: .github/workflows/ci.yml
+    locked: true
 verify: [lint, test, vuln]
 verify_fast: [lint, test]
 tools:

@@ -3,10 +3,13 @@ package project
 import (
 	"bytes"
 	"crypto/sha256"
+	"errors"
 	"fmt"
 	"io/fs"
 	"maps"
 	"slices"
+
+	"go.yaml.in/yaml/v3"
 
 	"github.com/biairmal/ply/internal/standards"
 )
@@ -29,6 +32,24 @@ func lockFile(fsys fs.FS, layers []standards.Layer, files map[string][]byte, ver
 		out = fmt.Appendf(out, "  %q: %s\n", name, contentHash(files[name]))
 	}
 	return out, nil
+}
+
+// readLock returns the hashes of the files that ply last wrote.
+func readLock(project fs.FS) (map[string]string, error) {
+	data, err := fs.ReadFile(project, lockName)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var lock struct {
+		Files map[string]string `yaml:"files"`
+	}
+	if err := yaml.Unmarshal(data, &lock); err != nil {
+		return nil, fmt.Errorf("%s: %w", lockName, err)
+	}
+	return lock.Files, nil
 }
 
 func layerHash(fsys fs.FS, dir string) (string, error) {
