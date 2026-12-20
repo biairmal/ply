@@ -12,5 +12,5 @@ description: Playbook for a retro after a task lands. Turns what went wrong or s
    was missing or unclear is an edit to a skill. A line that nobody needed is a deletion.
 4. **Pick where it belongs.** Something true only of this project goes in `.ply/local/`. Something true of every project
    is a change to `standards/` in the ply repository, and reaches projects with its next version.
-5. **Propose the edits** as a diff, each with the moment that caused it.
-6. **STOP: a person approves them.** Then make the approved edits through the `small-change` playbook.
+5. **Propose the edits** as a pull request through the `small-change` playbook. Beside each edit, name the moment that
+   caused it. A person accepts or rejects them in the review.

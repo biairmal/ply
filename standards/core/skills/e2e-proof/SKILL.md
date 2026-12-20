@@ -18,6 +18,6 @@ Create a skill for this project, `.ply/local/skills/verify-<app>/`, and a script
 3. **Map the features.** Add one file per feature in `features/`, with the steps a user takes, what proves it works, and
    how the script covers it. List the features that have no check yet.
 4. **Write `SKILL.md`:** when to use it, the command, how to add a feature, and where the evidence goes.
-5. **Add `verify:e2e`** to the project's Taskfile.
+5. **Add a `verify:e2e` task** in `.ply/local/Taskfile.yml`. ply replaces the main Taskfile, and includes this one in it.
 6. **Prove it.** Run it and see it pass. Break a feature on purpose, see it fail at the right step, and restore it. Then
    check that no process or temporary data is left.
