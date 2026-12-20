@@ -25,7 +25,15 @@ func render(t *testing.T, dir string, force bool) []string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return changes
+	return describe(changes)
+}
+
+func describe(changes []Change) []string {
+	var out []string
+	for _, change := range changes {
+		out = append(out, change.String())
+	}
+	return out
 }
 
 func configure(t *testing.T, dir, config string) {

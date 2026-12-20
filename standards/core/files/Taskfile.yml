@@ -13,8 +13,40 @@ tasks:
 
   sast:
     desc: Scan the code for insecure patterns, and for the project's own rules in .ply/local/semgrep
+    deps: [semgrep-rules]
     vars:
       LOCAL_RULES:
         sh: if [ -d .ply/local/semgrep ]; then echo "--config .ply/local/semgrep"; fi
     cmds:
-      - semgrep scan --error --severity ERROR --metrics off --config p/default {{.LOCAL_RULES}} {{if .SAST_BASELINE}}--baseline-commit {{.SAST_BASELINE}}{{end}}
+      - semgrep scan --error --severity ERROR --metrics off --config .ply/tmp/semgrep-rules {{.LOCAL_RULES}} {{if .SAST_BASELINE}}--baseline-commit {{.SAST_BASELINE}}{{end}}
+
+  # Semgrep's own registry has no versions, so fetch the rules at a commit. A project gets newer ones through ply sync.
+  semgrep-rules:
+    internal: true
+    vars:
+      DIR: .ply/tmp/semgrep-rules
+      SEMGREP: bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3
+      TRAILOFBITS: 31390b3a99c04c81522d1b37c8d1900aa2dd4094
+      PINS: "{{.SEMGREP}} {{.TRAILOFBITS}}"
+    status:
+      - test "$(cat {{.DIR}}/pins)" = "{{.PINS}}"
+    cmds:
+      - rm -rf {{.DIR}}
+      - task: rules-from
+        vars: {REPO: semgrep, COMMIT: "{{.SEMGREP}}", DIR: "{{.DIR}}/semgrep"}
+      - task: rules-from
+        vars: {REPO: trailofbits, COMMIT: "{{.TRAILOFBITS}}", DIR: "{{.DIR}}/trailofbits"}
+      - echo "{{.PINS}}" > {{.DIR}}/pins
+
+  # Only the files with a rule that can fail the check, because Semgrep is slow to load the rest.
+  rules-from:
+    internal: true
+    set: [pipefail]
+    cmds:
+      - git init --quiet {{.DIR}}
+      - git -C {{.DIR}} fetch --quiet --depth 1 https://github.com/{{.REPO}}/semgrep-rules {{.COMMIT}}
+      - git -C {{.DIR}} read-tree FETCH_HEAD
+      - >-
+        git -C {{.DIR}} grep --cached -lzE "^ *severity: ERROR" -- "*.yaml" "*.yml" ":!*.test.yaml" ":!*.test.yml"
+        ":!.github" ":!ai" ":!apex" ":!problem-based-packs" ":!scripts" ":!stats"
+        | git -C {{.DIR}} -c core.longpaths=true checkout-index -z --stdin

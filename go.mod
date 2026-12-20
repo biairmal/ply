@@ -3,6 +3,7 @@ module github.com/biairmal/ply
 go 1.27.5
 
 require (
+	github.com/aymanbagabas/go-udiff v0.4.2
 	github.com/spf13/cobra v1.10.2
 	go.yaml.in/yaml/v3 v3.0.6
 )

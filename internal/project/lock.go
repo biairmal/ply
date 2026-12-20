@@ -34,22 +34,43 @@ func lockFile(fsys fs.FS, layers []standards.Layer, files map[string][]byte, ver
 	return out, nil
 }
 
-// readLock returns the hashes of the files that ply last wrote.
-func readLock(project fs.FS) (map[string]string, error) {
+// lock is the content of .ply.lock.
+type lock struct {
+	Ply    string            `yaml:"ply"`
+	Layers map[string]string `yaml:"layers"`
+	Files  map[string]string `yaml:"files"`
+}
+
+// outdated reports whether l was made with other standards than now. A project without a lock has none yet.
+func (l lock) outdated(now lock) bool {
+	if l.Ply == "" {
+		return false
+	}
+	for name, hash := range now.Layers {
+		if old, ok := l.Layers[name]; ok && old != hash {
+			return true
+		}
+	}
+	return l.Ply != now.Ply
+}
+
+func readLock(project fs.FS) (lock, error) {
 	data, err := fs.ReadFile(project, lockName)
 	if errors.Is(err, fs.ErrNotExist) {
-		return nil, nil
+		return lock{}, nil
 	}
 	if err != nil {
-		return nil, err
+		return lock{}, err
 	}
-	var lock struct {
-		Files map[string]string `yaml:"files"`
+	return parseLock(data)
+}
+
+func parseLock(data []byte) (lock, error) {
+	var l lock
+	if err := yaml.Unmarshal(data, &l); err != nil {
+		return lock{}, fmt.Errorf("%s: %w", lockName, err)
 	}
-	if err := yaml.Unmarshal(data, &lock); err != nil {
-		return nil, fmt.Errorf("%s: %w", lockName, err)
-	}
-	return lock.Files, nil
+	return l, nil
 }
 
 func layerHash(fsys fs.FS, dir string) (string, error) {

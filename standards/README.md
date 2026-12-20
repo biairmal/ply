@@ -30,8 +30,11 @@ Taskfile.
 
 ## Semgrep
 
-mise installs Semgrep through uv, with the same pinned version on Windows, macOS, Linux and CI. It downloads the
-`p/default` rules on each run, so `task core:sast` needs a network connection. Only findings with severity `ERROR` fail.
+mise installs Semgrep through uv, with the same pinned version on Windows, macOS, Linux and CI. The rules
+come from the [Semgrep](https://github.com/semgrep/semgrep-rules) and
+[Trail of Bits](https://github.com/trailofbits/semgrep-rules) repositories, at the commits in `core/files/Taskfile.yml`.
+`task core:sast` fetches them once, and then works offline. ply cannot ship the rules itself, because their license forbids
+distributing them. Only findings with severity `ERROR` fail.
 
 ## Credits
 

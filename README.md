@@ -1,6 +1,7 @@
 # ply
 
-ply is a personal CLI that composes AI-coding standards into projects. It layers a shared core with stack-specific rules, so every project gets the same agent instructions and quality gates. It is at an early stage: `ply init` sets up a project and `ply render` applies changes to its settings.
+ply is a personal CLI that composes AI-coding standards into projects. It layers a shared core with stack-specific rules, so every project gets the same agent instructions and quality gates. It is at an early stage: `ply init` sets up a project, `ply render` applies changes to its settings, and `ply sync` moves it to the
+standards of a newer ply, after showing the difference.
 
 ## Install
 
