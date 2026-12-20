@@ -41,7 +41,7 @@ func TestSetChangesSettings(t *testing.T) {
 		Override{Set: "sast_baseline", To: "abc123"},
 	))
 	for name, want := range map[string]string{
-		"Taskfile.yml": "COVERAGE_MIN: 60\n  SAST_BASELINE: \"abc123\"\n",
+		"Taskfile.yml": "    vars: &settings\n      COVERAGE_MIN: 60\n      SAST_BASELINE: \"abc123\"\n      SECRETS_BASELINE: \"\"\n",
 		"mise.toml":    "\"go\" = \"1.2.4\"\n\"node\" = \"24\"\n",
 	} {
 		if !strings.Contains(files[name], want) {

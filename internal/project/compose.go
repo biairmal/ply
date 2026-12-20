@@ -220,13 +220,15 @@ func agentsFile(fsys fs.FS, layers []standards.Layer) ([]byte, error) {
 }
 
 func taskfile(layers []standards.Layer, s settings) []byte {
-	var vars, includes, verify, fast strings.Builder
-	fmt.Fprintf(&vars, "  COVERAGE_MIN: %d\n", s.coverageMin)
-	for _, name := range slices.Sorted(maps.Keys(s.baselines)) {
-		fmt.Fprintf(&vars, "  %s: %q\n", name, s.baselines[name])
-	}
+	var includes, verify, fast strings.Builder
+	// Set on each include, where variables in the project's own Taskfile cannot change them.
+	vars := fmt.Sprintf(`&settings
+      COVERAGE_MIN: %d
+      SAST_BASELINE: %q
+      SECRETS_BASELINE: %q`, s.coverageMin, s.baselines["SAST_BASELINE"], s.baselines["SECRETS_BASELINE"])
 	for _, layer := range layers {
-		fmt.Fprintf(&includes, "  %s: .ply/tasks/%s.yml\n", layer.Name, layer.Name)
+		fmt.Fprintf(&includes, "  %s:\n    taskfile: .ply/tasks/%s.yml\n    vars: %s\n", layer.Name, layer.Name, vars)
+		vars = "*settings"
 		for _, task := range layer.Verify {
 			fmt.Fprintf(&verify, "      - task: %s:%s\n", layer.Name, task)
 		}
@@ -239,8 +241,6 @@ func taskfile(layers []standards.Layer, s settings) []byte {
 	}
 	return fmt.Appendf(nil, `version: "3"
 
-vars:
-%s
 includes:
 %s  # The project's own tasks.
   local:
@@ -256,7 +256,7 @@ tasks:
   verify:fast:
     desc: Run only the quick checks, for feedback during work
     cmds:
-%s`, &vars, &includes, &verify, &fast)
+%s`, &includes, &verify, &fast)
 }
 
 func lefthookFile(layers []standards.Layer, files map[string][]byte) []byte {
