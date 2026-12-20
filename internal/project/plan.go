@@ -22,7 +22,8 @@ type Plan struct {
 	HandEdits []string
 
 	dir      string
-	outdated bool // the standards differ from the ones that the project has
+	outdated bool              // the standards differ from the ones that the project has
+	had      map[string]string // hashes of the files that ply last wrote
 }
 
 // Change is one file to add, change or remove.
@@ -88,7 +89,7 @@ func newPlan(root *os.Root, fsys fs.FS, cfg Config, version string, extra map[st
 	if err != nil {
 		return nil, err
 	}
-	plan := &Plan{From: before.Ply, To: version, dir: root.Name(), outdated: before.outdated(now)}
+	plan := &Plan{From: before.Ply, To: version, dir: root.Name(), outdated: before.outdated(now), had: before.Files}
 
 	maps.Copy(files, extra)
 	for _, name := range slices.Sorted(maps.Keys(files)) {

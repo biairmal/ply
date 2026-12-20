@@ -58,13 +58,7 @@ func Compose(fsys, local fs.FS, cfg Config, version string) (map[string][]byte, 
 	}
 
 	files := map[string][]byte{}
-	locked := []string{"AGENTS.md", "Taskfile.yml", "lefthook.yml", "mise.toml"}
 	for _, layer := range layers {
-		for _, file := range layer.Files {
-			if file.Locked {
-				locked = append(locked, file.To)
-			}
-		}
 		if err := addLayerFiles(files, fsys, layer, version); err != nil {
 			return nil, fmt.Errorf("layer %s: %w", layer.Name, err)
 		}
@@ -90,7 +84,7 @@ func Compose(fsys, local fs.FS, cfg Config, version string) (map[string][]byte, 
 	files["Taskfile.yml"] = taskfile(layers, s)
 	files["lefthook.yml"] = lefthookFile(layers, files)
 	files["mise.toml"] = miseFile(s.tools)
-	if err := changeFiles(files, cfg.Overrides, locked); err != nil {
+	if err := changeFiles(files, cfg.Overrides, lockedFiles(layers)); err != nil {
 		return nil, err
 	}
 
