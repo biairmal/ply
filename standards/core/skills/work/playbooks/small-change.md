@@ -1,8 +1,3 @@
----
-name: small-change
-description: Playbook for a typo, copy, config value or version bump that needs no spec. Usually reached through the work skill.
----
-
 # Small change
 
 1. **Make the change,** and update every other place that states the same thing.

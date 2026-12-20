@@ -1,8 +1,3 @@
----
-name: learn
-description: Playbook for a retro after a task lands. Turns what went wrong or slowly into proposed changes to checks, skills or rules. Usually reached through the work skill.
----
-
 # Learn
 
 1. **Collect what happened.** Go through the pull request, its review comments, failed checks and the corrections a

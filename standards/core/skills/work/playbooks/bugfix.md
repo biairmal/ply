@@ -1,8 +1,3 @@
----
-name: bugfix
-description: Playbook for behaviour that is wrong today, from a reproduction and a failing test to the root cause and its fix. Usually reached through the work skill.
----
-
 # Bug fix
 
 1. **Reproduce it.** Run the steps from the report and record the wrong result. If you cannot reproduce it, report what

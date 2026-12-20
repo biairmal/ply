@@ -3,6 +3,7 @@ package standards
 import (
 	"io/fs"
 	"path"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -34,8 +35,7 @@ func TestEmbeddedLayersHaveTheAgreedContent(t *testing.T) {
 		t.Errorf("layers = %v", names)
 	}
 	want := []string{
-		"work", "feature", "bugfix", "refactor", "small-change", "investigation", "learn",
-		"fix-ladder", "prune-prose", "e2e-proof", "go-testing",
+		"work", "fix-ladder", "prune-prose", "e2e-proof", "go-testing",
 	}
 	for _, name := range want {
 		if !slices.Contains(skills, name) {
@@ -99,5 +99,28 @@ func TestEmbeddedFilesParse(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+func TestWorkSkillLinksEveryPlaybook(t *testing.T) {
+	const dir = "core/skills/work"
+	router, err := fs.ReadFile(embedded.FS, dir+"/SKILL.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var linked []string
+	for _, match := range regexp.MustCompile(`\]\((playbooks/[^)]+)\)`).FindAllStringSubmatch(string(router), -1) {
+		linked = append(linked, path.Join(dir, match[1]))
+	}
+	files, err := fs.Glob(embedded.FS, dir+"/playbooks/*")
+	if err != nil {
+		t.Fatal(err)
+	}
+	slices.Sort(linked)
+	if !slices.Equal(linked, files) {
+		t.Errorf("SKILL.md links %v, but the playbooks are %v", linked, files)
+	}
+	if len(files) != 6 {
+		t.Errorf("found %d playbooks, want 6", len(files))
 	}
 }

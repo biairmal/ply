@@ -1,8 +1,3 @@
----
-name: feature
-description: Playbook for new or changed behaviour, from an approved spec through test-first slices to a reviewed pull request. Usually reached through the work skill.
----
-
 # Feature
 
 1. **Interview.** Read the code the feature touches first, so you only ask what it cannot answer. Then ask one question

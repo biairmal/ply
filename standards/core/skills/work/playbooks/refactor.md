@@ -1,8 +1,3 @@
----
-name: refactor
-description: Playbook for changing structure while behaviour stays the same, held in place by tests that pass before and after. Usually reached through the work skill.
----
-
 # Refactor
 
 1. **Say what gets better,** in one sentence: what is hard today, and what will be easy afterwards.

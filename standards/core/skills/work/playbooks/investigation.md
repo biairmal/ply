@@ -1,8 +1,3 @@
----
-name: investigation
-description: Playbook for answering a question about the code or its history with evidence and no code changes. Usually reached through the work skill.
----
-
 # Investigation
 
 1. **Restate the question** so that its answer is checkable.

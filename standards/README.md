@@ -19,6 +19,8 @@ Each layer has:
 - `agents.md`: the layer's section of `AGENTS.md`. It holds judgement calls only. A rule that a tool enforces is one row
   in its table.
 - `skills/<name>/SKILL.md`: [Agent Skills](https://agentskills.io). ply finds them by folder.
+- `skills/work/playbooks/`, in core only: the steps for each kind of task. They are files that the `work` skill opens, so
+  every task starts there and only one description loads.
 - `files/`: what the manifest's `files` refer to. A name ending in `.tmpl` is a Go template.
 
 A layer's Taskfile is complete on its own. A project includes it under the layer's name, so the tasks are `core:sast`,

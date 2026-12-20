@@ -14,6 +14,6 @@ in the ply repository.
    - **Convert** if a tool could enforce it. Use the `fix-ladder` skill, then delete the line.
    - **Keep** if it needs judgement. Shorten it to the decision and its reason.
 2. **Show the result** as a table of line, verdict and evidence, with the line count before and after.
-3. **Apply it** through the `small-change` playbook.
+3. **Apply it** with the `small-change` playbook of the `work` skill.
 
 You are finished when every remaining line would change what an agent does.
