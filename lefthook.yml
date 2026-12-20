@@ -1,0 +1,10 @@
+pre-commit:
+  parallel: true
+  commands:
+    gofmt:
+      glob: "*.go"
+      run: gofmt -d {staged_files}
+    golangci-lint:
+      glob: "*.go"
+      # Lints whole packages (needed for type checking) but reports only uncommitted changes.
+      run: golangci-lint run --new-from-rev=HEAD
