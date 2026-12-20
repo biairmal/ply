@@ -1,0 +1,18 @@
+pre-commit:
+  parallel: true
+  commands:
+    gofmt:
+      glob: "*.go"
+      run: gofmt -d {staged_files}
+    golangci-lint:
+      glob: "*.go"
+      # Lints whole packages (needed for type checking) but reports only uncommitted changes.
+      run: golangci-lint run --new-from-rev=HEAD
+
+commit-msg:
+  commands:
+    conventional-commit:
+      # Keep the types in step with .github/workflows/pr-conventions.yml. Merge and autosquash subjects are allowed.
+      run: |
+        head -n 1 {1} | grep -Eq '^((feat|fix|refactor|perf|test|docs|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: [^ ]|Merge |(fixup|squash|amend)! )'
+      fail_text: "Subject must be '<type>(<scope>)?: <what it does>'. See CONTRIBUTING.md."

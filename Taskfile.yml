@@ -1,0 +1,36 @@
+version: "3"
+
+tasks:
+  build:
+    desc: Build ply into bin/
+    vars:
+      VERSION:
+        sh: git describe --tags --always --dirty
+      COMMIT:
+        sh: git rev-parse --short HEAD
+      DATE: '{{now | date "2006-01-02T15:04:05Z07:00"}}'
+    cmds:
+      - go build -ldflags "-X main.version={{.VERSION}} -X main.commit={{.COMMIT}} -X main.date={{.DATE}}" -o bin/ ./cmd/ply
+
+  test:
+    desc: Run tests (with the race detector, except on Windows)
+    cmds:
+      # -race needs cgo and a C compiler, which Windows machines often lack. CI always runs it.
+      - go test {{if ne OS "windows"}}-race {{end}}./...
+
+  lint:
+    desc: Run golangci-lint
+    cmds:
+      - golangci-lint run
+
+  vuln:
+    desc: Check for known vulnerabilities
+    cmds:
+      - go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
+  verify:
+    desc: Run every quality gate
+    cmds:
+      - task: lint
+      - task: test
+      - task: vuln
